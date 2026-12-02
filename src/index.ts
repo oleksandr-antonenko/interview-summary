@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { installGeminiProxy } from './gemini-proxy.js';
 import Fastify from 'fastify';
 import fastifyStatic from '@fastify/static';
 import fastifyCookie from '@fastify/cookie';
@@ -20,6 +21,8 @@ const fastify = Fastify({
 
 const PORT = parseInt(process.env.PORT || '3520', 10);
 const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200MB
+
+installGeminiProxy();
 
 async function start() {
   // Register plugins
